@@ -1,0 +1,38 @@
+[package]
+name = "frunicate-agent"
+version = "0.1.1"
+edition = "2021"
+description = "Frunicate host agent: screen capture and input injection for remote control"
+license = "AGPL-3.0-or-later"
+
+[features]
+# The encoder is built from bundled C++ sources, which needs a native C++
+# toolchain. Keeping it optional lets the platform capture/input code build and
+# be type-checked on a host without one.
+default = ["h264"]
+h264 = ["dep:openh264"]
+
+[lib]
+name = "frunicate_agent"
+path = "src/lib.rs"
+
+[[bin]]
+name = "frunicate-agent"
+path = "src/main.rs"
+
+[target.'cfg(unix)'.dependencies]
+x11-dl = "2.21"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Gdi",
+] }
+
+[dependencies]
+openh264 = { version = "0.9.10", optional = true }
+sha2 = "0.11.3"
+ureq = { version = "3.6.0", features = ["json"] }
+webrtc = "0.21.3"

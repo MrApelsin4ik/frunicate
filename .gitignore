@@ -1,0 +1,42 @@
+# Go
+server/certs/
+*.db
+*.db-shm
+*.db-wal
+
+# Node / frontend
+web/node_modules/
+web/dist/
+
+# Android
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/app/google-services.json
+*.jks
+*.keystore
+
+# SSH keys (should never be committed)
+*_key
+*_key_*
+id_rsa*
+id_ed25519*
+
+# Deploy secrets / runtime data (generated on the target server, never local)
+deploy/p2p-calls.env
+deploy/data/
+deploy/p2p-calls.demo.env
+deploy/data-demo/
+
+# OS/editor
+.DS_Store
+
+# Local debug dumps (webrtc-internals etc.)
+webrtc_internals_dump*.gz
+
+# CodeGraph local index (rebuilt per-machine via `codegraph init`)
+.codegraph/
+
+# Rust build output (pc-agent)
+pc-agent/target/

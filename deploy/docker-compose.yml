@@ -1,0 +1,19 @@
+# Run from the repo root on the server: docker compose -f deploy/docker-compose.yml up -d --build
+#
+# --network host: TURN needs to advertise real host-visible ports in ICE
+# candidates, and allocates relay ports dynamically -- Docker's normal NAT
+# port-mapping would have to enumerate every possible relay port up front.
+# Host networking sidesteps that; nginx (also on the host) then reverse-
+# proxies HTTP/WS to 127.0.0.1:${PORT} same as any other local service here.
+services:
+  p2p-calls:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    init: true
+    stop_grace_period: 30s
+    network_mode: host
+    restart: unless-stopped
+    env_file: ./p2p-calls.env
+    volumes:
+      - ./data:/data

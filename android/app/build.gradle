@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application' version '8.5.1'
+}
+
+android {
+    namespace 'ru.frunicate.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'ru.frunicate.app'
+        minSdk 26
+        targetSdk 35
+        versionCode providers.gradleProperty('FrunicateVersionCode').orElse('1').get().toInteger()
+        versionName providers.gradleProperty('FrunicateVersionName').orElse('0.1.0').get()
+        buildConfigField 'String', 'WEB_ORIGIN', '"https://example.com"'
+        [FirebaseAppId: 'google_app_id', FirebaseProjectId: 'project_id',
+         FirebaseSenderId: 'gcm_defaultSenderId', FirebaseApiKey: 'google_api_key'].each { key, resource ->
+            def value = providers.gradleProperty(key).orElse('').get()
+            if (!value.isEmpty()) resValue 'string', resource, value
+            if (key == 'FirebaseAppId') buildConfigField 'String', key, groovy.json.JsonOutput.toJson(value)
+        }
+    }
+    buildTypes {
+        debug {
+            def local = providers.gradleProperty('FrunicateDevOrigin').orNull
+            if (local != null) {
+                if (!(local ==~ /http:\/\/localhost:\d{1,5}/)) throw new GradleException('FrunicateDevOrigin must be an HTTP localhost origin')
+                buildConfigField 'String', 'WEB_ORIGIN', groovy.json.JsonOutput.toJson(local)
+            }
+        }
+    }
+    buildFeatures {
+        buildConfig true
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'io.github.webrtc-sdk:android:150.7871.09'
+    implementation 'androidx.webkit:webkit:1.11.0'
+    implementation 'com.google.firebase:firebase-messaging:24.1.2'
+}

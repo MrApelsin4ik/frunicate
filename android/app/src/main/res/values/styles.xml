@@ -1,0 +1,8 @@
+<resources>
+    <style name="FrunicateTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#141416</item>
+        <item name="android:colorAccent">#65b9ef</item>
+        <item name="android:statusBarColor">#141416</item>
+        <item name="android:navigationBarColor">#141416</item>
+    </style>
+</resources>

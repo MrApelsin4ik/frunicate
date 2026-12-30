@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="grapeGrad" x1="20" y1="20" x2="80" y2="85" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a855f7"/>
+      <stop offset="1" stop-color="#7e14ff"/>
+    </linearGradient>
+  </defs>
+  <path d="M54 26c0-7 6-14 12-16" stroke="#6b5a3a" stroke-width="3.2" stroke-linecap="round"/>
+  <g transform="translate(63 10) rotate(-25)">
+    <path d="M-8 0 Q-4 -8 9 0 Q-4 8 -8 0 Z" fill="#3ecf7a"/>
+  </g>
+  <circle cx="50" cy="27" r="13" fill="url(#grapeGrad)"/>
+  <circle cx="37" cy="43" r="13" fill="url(#grapeGrad)"/>
+  <circle cx="63" cy="43" r="13" fill="url(#grapeGrad)"/>
+  <circle cx="26" cy="59" r="13" fill="url(#grapeGrad)"/>
+  <circle cx="50" cy="59" r="13" fill="url(#grapeGrad)"/>
+  <circle cx="74" cy="59" r="13" fill="url(#grapeGrad)"/>
+  <circle cx="50" cy="75" r="13" fill="url(#grapeGrad)"/>
+</svg>

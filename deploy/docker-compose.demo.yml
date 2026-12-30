@@ -1,0 +1,28 @@
+# Изолированная демо-копия Frunicate.
+#
+# Отличия от продового deploy/docker-compose.yml:
+#   - отдельный проект/контейнер и отдельный каталог данных (./data-demo)
+#   - жёсткие лимиты: 512 МБ RAM, 1 CPU
+#   - TURN занимает порты остановленной основы (3478/udp, relay 49160-49200)
+#   - restart: unless-stopped — docker поднимает контейнер, если OOM-killer его убил
+#
+# Запуск: docker compose -f deploy/docker-compose.demo.yml up -d --build
+services:
+  p2p-calls-demo:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        VITE_DEMO: "1"
+    init: true
+    stop_grace_period: 30s
+    network_mode: host
+    restart: unless-stopped
+    mem_limit: 512m
+    memswap_limit: 512m
+    mem_reservation: 128m
+    cpus: 1.0
+    pids_limit: 512
+    env_file: ./p2p-calls.demo.env
+    volumes:
+      - ./data-demo:/data

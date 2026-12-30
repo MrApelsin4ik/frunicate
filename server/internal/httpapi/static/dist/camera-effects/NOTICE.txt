@@ -1,0 +1,6 @@
+MediaPipe Selfie Segmentation 0.1.1675465747
+Copyright Google LLC and the MediaPipe contributors
+Apache License 2.0
+
+https://github.com/google-ai-edge/mediapipe
+https://www.npmjs.com/package/@mediapipe/selfie_segmentation
